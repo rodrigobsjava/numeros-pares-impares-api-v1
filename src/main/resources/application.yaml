@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: numeros-pares-impares-api-v1
