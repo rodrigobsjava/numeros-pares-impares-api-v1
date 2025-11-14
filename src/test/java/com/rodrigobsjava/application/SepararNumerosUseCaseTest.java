@@ -17,17 +17,23 @@ import com.rodrigobsjava.domain.SeparadorService;
 import com.rodrigobsjava.infrastructure.web.dto.NumerosRequest;
 import com.rodrigobsjava.infrastructure.web.dto.NumerosResponse;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+
 public class SepararNumerosUseCaseTest {
 
 	@Mock
 	private SeparadorService service;
+	
+	private MeterRegistry meterRegistry;
 
 	private SepararNumerosUseCase useCase;
 
 	@BeforeEach
 	void setup() {
 		MockitoAnnotations.openMocks(this);
-		useCase = new SepararNumerosUseCase(service);
+		meterRegistry = new SimpleMeterRegistry();
+		useCase = new SepararNumerosUseCase(service, meterRegistry);
 	}
 
 	@Test
