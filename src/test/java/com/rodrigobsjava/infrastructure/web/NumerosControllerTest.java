@@ -48,6 +48,15 @@ public class NumerosControllerTest {
 
 	@Test
 	void deveRetornarBadRequestQuandoListaForVazia() throws Exception {
+		NumerosRequest request = new NumerosRequest(null);
+
+		mockMvc.perform(
+				post(URI_API).contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(request)))
+				.andExpect(status().isBadRequest());
+	}
+	
+	@Test
+	void deveRetornarBadRequestQuandoListaForVazia2() throws Exception {
 		NumerosRequest request = new NumerosRequest(Arrays.asList());
 
 		mockMvc.perform(
